@@ -46,6 +46,11 @@ export const teamRepository = {
     return rows.length > 0;
   },
 
+  async existsByName(name: string, db: Db = pool): Promise<boolean> {
+    const { rows } = await db.query(`SELECT 1 FROM teams WHERE lower(name) = lower($1)`, [name]);
+    return rows.length > 0;
+  },
+
   async create(
     input: { name: string; description: string; createdBy: string },
     db: Db = pool,

@@ -1,4 +1,4 @@
-import { logger, withTransaction } from "@standup/shared";
+import { AppError, logger, withTransaction } from "@standup/shared";
 import { authClient, type Contact } from "../clients/auth.client.js";
 import { pool } from "../config/db.js";
 import { env } from "../config/env.js";
@@ -20,7 +20,7 @@ async function waitForUser(email: string): Promise<Contact> {
     }
     await new Promise((r) => setTimeout(r, 2000));
   }
-  throw new Error(`Seed user ${email} not found. Run the auth-service seed first.`);
+  throw new AppError("NOT_FOUND", `Seed user ${email} not found. Run the auth-service seed first.`);
 }
 
 function daysFromToday(n: number) {
@@ -30,8 +30,7 @@ function daysFromToday(n: number) {
 }
 
 async function main() {
-  const existing = await pool.query(`SELECT 1 FROM teams WHERE lower(name) = 'phoenix'`);
-  if (existing.rowCount) {
+  if (await teamRepository.existsByName("Phoenix")) {
     logger.info("scrum seed already applied");
     return;
   }
