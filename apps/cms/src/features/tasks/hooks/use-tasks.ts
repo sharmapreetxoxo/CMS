@@ -14,6 +14,8 @@ export function useTeamTasks(teamId: string | undefined) {
     queryKey: taskKeys.board(teamId ?? "none"),
     queryFn: () => taskRepository.listByTeam(teamId!),
     enabled: Boolean(teamId),
+    // pick up moves made from the mobile app without a reload
+    refetchInterval: 5000,
   });
 }
 
