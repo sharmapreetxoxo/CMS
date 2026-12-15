@@ -19,3 +19,6 @@ apps/mobile/.env
 apps/mobile/android/local.properties
 apps/mobile/android/app/google-services.json
 apps/mobile/ios/Runner/GoogleService-Info.plist
+
+# office lock files (created while a document is open)
+~$*

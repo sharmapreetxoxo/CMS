@@ -16,3 +16,8 @@ android/app/google-services.json
 ios/Runner/GoogleService-Info.plist
 *.jks
 *.keystore
+
+# Platform folders are generated with `flutter create .` (see README)
+android/
+ios/
+.metadata
