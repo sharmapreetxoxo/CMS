@@ -1,4 +1,5 @@
 import {
+  AppError,
   QUEUES,
   logger,
   startBoss,
@@ -13,7 +14,7 @@ import { notificationService } from "../services/notification.service.js";
 let boss: PgBoss | null = null;
 
 export function getBoss() {
-  if (!boss) throw new Error("workers not started");
+  if (!boss) throw new AppError("INTERNAL_ERROR", "workers not started");
   return boss;
 }
 
