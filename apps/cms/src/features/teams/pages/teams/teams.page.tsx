@@ -47,14 +47,14 @@ export default function TeamsPage() {
           action={isAdmin ? <Button onClick={() => setCreating(true)}>Create a team</Button> : null}
         />
       ) : (
-        <ul className="divide-y overflow-hidden rounded-xl border bg-card">
+        <ul className="divide-y overflow-hidden rounded-lg border bg-card shadow-card">
           {teams.map((team) => (
             <li key={team.id}>
               <Link
                 to={ROUTES.team(team.id)}
-                className="group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-muted/60"
+                className="group flex items-center gap-4 px-5 py-4 transition-colors duration-150 hover:bg-background/70"
               >
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-accent font-display text-lg font-extrabold text-accent-foreground">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-accent font-display text-lg font-extrabold text-accent-foreground">
                   {team.name[0]}
                 </span>
                 <div className="min-w-0 flex-1">
@@ -64,12 +64,12 @@ export default function TeamsPage() {
                   </p>
                 </div>
                 <div className="hidden text-right text-sm sm:block">
-                  <p className="font-semibold">{team.openTaskCount}</p>
-                  <p className="text-xs text-muted-foreground">open tasks</p>
+                  <p className="font-mono text-base font-medium">{team.openTaskCount}</p>
+                  <p className="eyebrow text-muted-foreground">open tasks</p>
                 </div>
                 <div className="hidden text-right text-sm sm:block">
-                  <p className="font-semibold">{team.memberCount}</p>
-                  <p className="text-xs text-muted-foreground">people</p>
+                  <p className="font-mono text-base font-medium">{team.memberCount}</p>
+                  <p className="eyebrow text-muted-foreground">people</p>
                 </div>
                 <div className="w-28 text-right">
                   {team.myRole ? <RoleBadge role={team.myRole} /> : (

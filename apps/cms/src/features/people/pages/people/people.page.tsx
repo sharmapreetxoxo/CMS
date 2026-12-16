@@ -25,8 +25,8 @@ import { InviteDialog } from "./components/invite-dialog";
 const INVITE_STATUS: Record<Invite["status"], string> = {
   pending: "bg-sunrise-soft text-sunrise-foreground",
   accepted: "bg-accent text-accent-foreground",
-  revoked: "bg-muted text-muted-foreground",
-  expired: "bg-muted text-muted-foreground",
+  revoked: "bg-foreground/6 text-muted-foreground",
+  expired: "bg-foreground/6 text-muted-foreground",
 };
 
 export default function PeoplePage() {
@@ -54,12 +54,12 @@ export default function PeoplePage() {
       <Tabs defaultValue="people">
         <TabsList className="mb-5">
           <TabsTrigger value="people">
-            People <span className="text-xs text-muted-foreground">{people.data?.length ?? ""}</span>
+            People <span className="font-mono text-xs text-muted-foreground">{people.data?.length ?? ""}</span>
           </TabsTrigger>
           <TabsTrigger value="invites">
             Invites
             {pendingCount ? (
-              <span className="rounded-full bg-sunrise px-1.5 text-xs font-bold text-sunrise-foreground">
+              <span className="rounded-sm bg-sunrise px-1.5 font-mono text-xs font-medium text-sunrise-foreground">
                 {pendingCount}
               </span>
             ) : null}
@@ -74,7 +74,7 @@ export default function PeoplePage() {
           ) : !people.data?.length ? (
             <EmptyState icon={Users} title="No one here yet" description="Invite your team to get started." />
           ) : (
-            <ul className="divide-y overflow-hidden rounded-xl border bg-card">
+            <ul className="divide-y overflow-hidden rounded-lg border bg-card shadow-card">
               {people.data.map((p) => (
                 <li key={p.id} className="flex items-center gap-4 px-5 py-3.5">
                   <UserAvatar name={p.name} id={p.id} />
@@ -85,13 +85,13 @@ export default function PeoplePage() {
                     </p>
                     <p className="truncate text-sm text-muted-foreground">{p.email}</p>
                   </div>
-                  <span className="hidden text-xs text-muted-foreground sm:block">
+                  <span className="hidden font-mono text-xs text-muted-foreground sm:block">
                     Joined {formatDay(p.createdAt.slice(0, 10))}
                   </span>
                   <span
                     className={cn(
-                      "rounded-full px-2.5 py-0.5 text-xs font-semibold",
-                      p.role === "admin" ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground",
+                      "whitespace-nowrap rounded-sm px-2 py-0.5 text-xs font-semibold",
+                      p.role === "admin" ? "bg-primary text-primary-foreground" : "bg-foreground/6 text-muted-foreground",
                     )}
                   >
                     {p.role === "admin" ? "Platform admin" : "User"}
@@ -133,7 +133,7 @@ export default function PeoplePage() {
               action={<Button onClick={() => setInviting(true)}>Invite someone</Button>}
             />
           ) : (
-            <ul className="divide-y overflow-hidden rounded-xl border bg-card">
+            <ul className="divide-y overflow-hidden rounded-lg border bg-card shadow-card">
               {invites.data.map((inv) => (
                 <li key={inv.id} className="flex flex-wrap items-center gap-4 px-5 py-3.5">
                   <div className="min-w-0 flex-1">
@@ -146,7 +146,7 @@ export default function PeoplePage() {
                       {inv.invitedByName} {timeAgo(inv.createdAt)}
                     </p>
                   </div>
-                  <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize", INVITE_STATUS[inv.status])}>
+                  <span className={cn("whitespace-nowrap rounded-sm px-2 py-0.5 text-xs font-semibold capitalize", INVITE_STATUS[inv.status])}>
                     {inv.status}
                   </span>
                   {inv.status === "pending" ? (

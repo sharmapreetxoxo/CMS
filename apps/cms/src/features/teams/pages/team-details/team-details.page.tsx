@@ -37,7 +37,7 @@ export default function TeamDetailsPage() {
     return (
       <div className="space-y-4">
         <Skeleton className="h-10 w-64" />
-        <Skeleton className="h-96 rounded-xl" />
+        <Skeleton className="h-96 rounded-lg" />
       </div>
     );
   }
@@ -49,18 +49,18 @@ export default function TeamDetailsPage() {
     <div>
       <Link
         to={ROUTES.teams}
-        className="mb-4 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+        className="mb-4 inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
       >
         <ArrowLeft className="size-4" /> All teams
       </Link>
-      <div className="mb-8 flex flex-wrap items-start justify-between gap-4">
+      <div className="mb-7 flex flex-wrap items-start justify-between gap-4 border-b pb-5">
         <div className="flex items-center gap-4">
-          <span className="flex size-14 items-center justify-center rounded-xl bg-sidebar font-display text-2xl font-extrabold text-sunrise">
+          <span className="flex size-14 items-center justify-center rounded-lg bg-sidebar font-display text-2xl font-extrabold text-sunrise">
             {t.name[0]}
           </span>
           <div>
-            <h1 className="text-3xl font-extrabold">{t.name}</h1>
-            <p className="text-muted-foreground">{t.description || "No description yet"}</p>
+            <h1 className="text-[1.75rem] font-extrabold leading-tight sm:text-3xl">{t.name}</h1>
+            <p className="mt-0.5 text-sm text-muted-foreground sm:text-[0.9375rem]">{t.description || "No description yet"}</p>
           </div>
         </div>
         {manage ? (
@@ -78,10 +78,10 @@ export default function TeamDetailsPage() {
       </div>
 
       <div className="grid grid-cols-1 gap-8 xl:grid-cols-[minmax(0,1fr)_340px]">
-        <section className="overflow-hidden rounded-xl border bg-card">
+        <section className="overflow-hidden rounded-lg border bg-card shadow-card">
           <header className="flex items-center justify-between border-b px-5 py-4">
-            <h2 className="font-sans text-sm font-semibold tracking-normal">
-              Members <span className="text-muted-foreground">({members.data?.length ?? 0})</span>
+            <h2 className="eyebrow text-muted-foreground">
+              Members <span className="text-foreground">{members.data?.length ?? 0}</span>
             </h2>
             <span className="text-xs text-muted-foreground">Roles apply to this team only</span>
           </header>
@@ -94,7 +94,7 @@ export default function TeamDetailsPage() {
           ) : (
             <ul className="divide-y">
               {members.data?.map((m) => (
-                <li key={m.userId} className="flex flex-wrap items-center gap-4 px-5 py-3.5">
+                <li key={m.userId} className="flex flex-wrap items-center gap-4 px-5 py-3 transition-colors hover:bg-background/60">
                   <UserAvatar name={m.displayName} id={m.userId} />
                   <div className="min-w-0 flex-1">
                     <p className="font-medium">
