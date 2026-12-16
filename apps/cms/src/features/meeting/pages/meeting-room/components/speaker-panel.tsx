@@ -9,9 +9,12 @@ import type { Member } from "@/data/models/team/team.model";
 import { StatusMenu } from "@/features/tasks";
 import { formatDay, formatTime, isOverdue } from "@/lib/formatters/date";
 import { cn } from "@/lib/utils";
+import { SpeakerPicker } from "./speaker-picker";
 
 type Props = {
   speaker: Member;
+  speakers: Member[];
+  postedIds: Set<string>;
   position: { index: number; total: number };
   update: StandupUpdate | null;
   tasks: Task[];
@@ -19,6 +22,7 @@ type Props = {
   canMoveTask: (task: Task) => boolean;
   onPrev: () => void;
   onNext: () => void;
+  onPick: (index: number) => void;
   onAssign: () => void;
   onStatus: (task: Task, status: TaskStatus) => void;
 };
@@ -31,7 +35,12 @@ export function SpeakerPanel(props: Props) {
       <header className="flex flex-wrap items-center gap-4 border-b px-6 py-5">
         <UserAvatar name={speaker.displayName} id={speaker.userId} size="lg" />
         <div className="min-w-40 flex-1">
-          <h2 className="truncate text-2xl font-bold leading-tight">{speaker.displayName}</h2>
+          <SpeakerPicker
+            speakers={props.speakers}
+            currentIndex={props.position.index}
+            postedIds={props.postedIds}
+            onSelect={props.onPick}
+          />
           <div className="mt-1 flex items-center gap-2 whitespace-nowrap text-sm text-muted-foreground">
             <RoleBadge role={speaker.role} />
             <span className="font-mono text-xs">

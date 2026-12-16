@@ -123,6 +123,8 @@ export default function MeetingRoomPage() {
           {m.speaker ? (
             <SpeakerPanel
               speaker={m.speaker}
+              speakers={m.speakers}
+              postedIds={m.postedIds}
               position={{ index: m.speakerIndex, total: m.speakers.length }}
               update={m.updateFor(m.speaker.userId)}
               tasks={m.tasksFor(m.speaker.userId)}
@@ -130,6 +132,7 @@ export default function MeetingRoomPage() {
               canMoveTask={(t) => m.canRun || t.assigneeId === user?.id}
               onPrev={m.prev}
               onNext={m.next}
+              onPick={m.goTo}
               onAssign={() => setAssignTo(m.speaker!.userId)}
               onStatus={status.request}
             />
