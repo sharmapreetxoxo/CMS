@@ -1,0 +1,3 @@
+# Vercel builds the CMS as a static Vite site; the Docker files are only for docker compose
+Dockerfile
+nginx.conf

@@ -1,11 +1,21 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
   "installCommand": "cd ../.. && npm ci --include-workspace-root -w apps/cms",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://172-198-63-149.sslip.io/api/:path*" },
-    { "source": "/docs/:path*", "destination": "https://172-198-63-149.sslip.io/docs/:path*" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/api/:path*",
+      "destination": "https://172-198-63-149.sslip.io/api/:path*"
+    },
+    {
+      "source": "/docs/:path*",
+      "destination": "https://172-198-63-149.sslip.io/docs/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ]
 }
