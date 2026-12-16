@@ -33,16 +33,16 @@ export function BoardColumn({ status, count, dropAllowed, onDropTask, children }
         if (id && dropAllowed) onDropTask(id);
       }}
       className={cn(
-        "flex min-h-[420px] flex-col rounded-xl bg-muted/70 p-2 transition-[background-color,opacity,box-shadow]",
+        "flex min-h-[420px] flex-col rounded-lg border border-foreground/6 bg-foreground/4 p-2 transition-[background-color,opacity,box-shadow] duration-150",
         dropAllowed === false && "opacity-45",
         dropAllowed === true && "ring-2 ring-dashed ring-primary/25",
         over && "bg-accent ring-primary/60",
       )}
     >
-      <header className="flex items-center gap-2 px-2 pb-3 pt-2">
-        <span className={cn("size-2.5 rounded-full", meta.dot)} />
-        <h2 className="font-sans text-sm font-semibold tracking-normal">{meta.label}</h2>
-        <span className="ml-auto rounded-full bg-card px-2 text-xs font-semibold text-muted-foreground">
+      <header className="flex items-center gap-2 px-1.5 pb-2.5 pt-1.5">
+        <span className={cn("size-2 rounded-full", meta.dot)} />
+        <h2 className="eyebrow text-foreground">{meta.label}</h2>
+        <span className="ml-auto rounded-sm border bg-card px-1.5 font-mono text-[0.6875rem] font-medium text-muted-foreground">
           {count}
         </span>
       </header>

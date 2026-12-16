@@ -22,7 +22,7 @@ export function StatusMenu(props: {
   }
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="group inline-flex items-center gap-0.5 rounded-full focus-visible:outline-2">
+      <DropdownMenuTrigger className="group inline-flex items-center gap-0.5 rounded-sm focus-visible:outline-2">
         <StatusBadge status={props.task.status} className="group-hover:brightness-95" />
         <ChevronDown className="size-3.5 text-muted-foreground" />
       </DropdownMenuTrigger>

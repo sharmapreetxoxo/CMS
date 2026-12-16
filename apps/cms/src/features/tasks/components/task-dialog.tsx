@@ -140,8 +140,8 @@ export function TaskDialog(props: Props) {
                         onClick={() => field.onChange(p)}
                         className={
                           field.value === p
-                            ? "rounded-md border-2 border-primary bg-accent px-3 py-2 text-sm font-semibold text-accent-foreground"
-                            : "rounded-md border-2 border-transparent bg-muted px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground"
+                            ? "rounded-md border border-primary bg-accent px-3 py-2 text-sm font-semibold text-accent-foreground ring-1 ring-primary"
+                            : "rounded-md border border-input bg-card px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground"
                         }
                       >
                         {PRIORITY_META[p].label}

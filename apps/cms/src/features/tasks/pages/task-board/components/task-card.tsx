@@ -38,9 +38,9 @@ export function TaskCard({ task, draggable, dragging, onOpen, onDragStart, onDra
           }
         }}
         className={cn(
-          "group rounded-lg border bg-card p-3.5 text-left transition-[border-color,box-shadow,opacity]",
+          "group rounded-lg border bg-card p-3.5 text-left shadow-card transition-[border-color,box-shadow,opacity] duration-150",
           draggable ? "cursor-grab active:cursor-grabbing" : "cursor-pointer",
-          "hover:border-foreground/20 hover:shadow-sm",
+          "hover:border-foreground/25 hover:shadow-pop",
           dragging && "opacity-40",
           task.status === "done" && "bg-card/70",
         )}
@@ -60,7 +60,7 @@ export function TaskCard({ task, draggable, dragging, onOpen, onDragStart, onDra
         </div>
 
         {task.status === "blocked" && task.blockedReason ? (
-          <p className="mt-2 flex gap-1.5 rounded-md bg-status-blocked/8 px-2 py-1.5 text-xs text-status-blocked">
+          <p className="mt-2.5 flex gap-1.5 rounded-sm bg-status-blocked/8 px-2 py-1.5 text-xs text-status-blocked-ink">
             <OctagonAlert className="mt-px size-3.5 shrink-0" />
             <span className="line-clamp-2">{task.blockedReason}</span>
           </p>
@@ -70,8 +70,8 @@ export function TaskCard({ task, draggable, dragging, onOpen, onDragStart, onDra
           {task.dueDate ? (
             <span
               className={cn(
-                "inline-flex items-center gap-1",
-                overdue && "font-semibold text-status-blocked",
+                "inline-flex items-center gap-1 font-mono text-[0.6875rem]",
+                overdue && "font-semibold text-status-blocked-ink",
               )}
             >
               <CalendarDays className="size-3.5" />
@@ -84,7 +84,7 @@ export function TaskCard({ task, draggable, dragging, onOpen, onDragStart, onDra
           {task.assigneeName ? (
             <UserAvatar name={task.assigneeName} id={task.assigneeId ?? undefined} size="xs" />
           ) : (
-            <span className="rounded-full border border-dashed px-2 py-0.5">Unassigned</span>
+            <span className="rounded-sm border border-dashed border-input px-1.5 py-0.5">Unassigned</span>
           )}
         </div>
       </div>

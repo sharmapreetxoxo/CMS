@@ -66,7 +66,7 @@ export default function TaskBoardPage() {
               ))}
           </SelectContent>
         </Select>
-        <span className="text-sm text-muted-foreground">{board.total} tasks</span>
+        <span className="font-mono text-xs text-muted-foreground">{board.total} tasks</span>
       </div>
 
       {board.error ? (
@@ -74,7 +74,7 @@ export default function TaskBoardPage() {
       ) : board.isLoading ? (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
           {[0, 1, 2, 3].map((i) => (
-            <Skeleton key={i} className="h-[420px] rounded-xl" />
+            <Skeleton key={i} className="h-[420px] rounded-lg" />
           ))}
         </div>
       ) : (
@@ -99,7 +99,7 @@ export default function TaskBoardPage() {
                 />
               ))}
               {col.tasks.length === 0 ? (
-                <p className="rounded-lg border border-dashed border-foreground/10 px-3 py-6 text-center text-xs text-muted-foreground">
+                <p className="rounded-md border border-dashed border-foreground/15 px-3 py-6 text-center text-xs text-muted-foreground">
                   Nothing here
                 </p>
               ) : null}
