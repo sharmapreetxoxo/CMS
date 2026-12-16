@@ -1,0 +1,63 @@
+# Production override for a cloud VM. The CMS is hosted on Vercel, which
+# forwards /api/* to this VM, so browsers only ever see the Vercel address.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+#
+# Needs two extra values in .env:
+#   PUBLIC_URL=https://<your-project>.vercel.app   (the address people open)
+#   API_HOST=<vm-ip-with-dashes>.sslip.io           (this VM's HTTPS hostname)
+#
+# Only Caddy (80/443, HTTPS) is published. The gateway, services, Postgres and
+# Mailpit stay on the private Docker network.
+
+services:
+  postgres:
+    restart: unless-stopped
+
+  mailpit:
+    restart: unless-stopped
+    ports: !reset []
+
+  auth-service:
+    restart: unless-stopped
+    environment:
+      BETTER_AUTH_URL: ${PUBLIC_URL:?set PUBLIC_URL in .env}
+      TRUSTED_ORIGINS: ${PUBLIC_URL},standup://app
+      CMS_URL: ${PUBLIC_URL}
+
+  scrum-service:
+    restart: unless-stopped
+
+  notification-service:
+    restart: unless-stopped
+    environment:
+      CMS_URL: ${PUBLIC_URL}
+
+  api-gateway:
+    restart: unless-stopped
+    ports: !reset []
+    environment:
+      CORS_ORIGINS: ${PUBLIC_URL}
+
+  # the CMS runs on Vercel, so do not start it here
+  cms:
+    profiles: ["local-only"]
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      API_HOST: ${API_HOST:?set API_HOST in .env}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      api-gateway: { condition: service_healthy }
+
+volumes:
+  caddy_data:
+  caddy_config:

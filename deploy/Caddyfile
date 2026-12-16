@@ -1,0 +1,12 @@
+# Caddy gets a free HTTPS certificate for API_HOST and forwards to the gateway.
+{
+	servers {
+		# requests arrive through Vercel; keep the real client IP that Vercel
+		# puts in X-Forwarded-For so the gateway's per-IP rate limit still works
+		trusted_proxies static 0.0.0.0/0 ::/0
+	}
+}
+
+{$API_HOST} {
+	reverse_proxy api-gateway:4000
+}
