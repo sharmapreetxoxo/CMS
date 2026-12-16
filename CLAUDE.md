@@ -167,20 +167,27 @@ OpenAPI specs are served read-only through the gateway at `/docs/{auth,scrum,not
   turns errors into `AppError`.
 - Design tokens are in `src/styles/globals.css` (`@theme inline`):
 
+  Theme: "instrument panel on paper" (warm neutrals, one brand colour, flat with hairline
+  borders, no gradients or glass).
+
   | Token | Value / use |
   |---|---|
-  | Sidebar (spruce) | `#0E3B36` |
-  | Background (paper) | `#F6F7FB` |
-  | Text (ink) | `#1B1F3B` |
-  | Primary | `#12584F` |
-  | Sunrise | `#FFB547`, used only for "live/now" states |
-  | Status: todo | `#8A94A6` |
-  | Status: in progress | `#2F6FED` |
-  | Status: blocked | `#E5484D` |
-  | Status: done | `#2BA471` |
-  | Fonts | Bricolage Grotesque (display), Instrument Sans (body) |
+  | Sidebar (dark pine) | `#121A17` |
+  | Background (paper) | `#F4F3EE` |
+  | Text (ink) | `#191C1A`, muted `#5C5F58` |
+  | Primary (pine) | `#1D5C4C` |
+  | Sunrise | `#F4A53A`, used only for "live/now" states |
+  | Status: todo | `#8C8F87` |
+  | Status: in progress | `#3B6BD6` |
+  | Status: blocked | `#D6453D` |
+  | Status: done | `#2E9465` |
+  | Status text | `text-status-*-ink` (darker, 4.5:1 safe). Use these for status-coloured text |
+  | Radius | 8px base (`rounded-lg` cards, `rounded-md` controls, `rounded-sm` badges, `rounded-xl` dialogs) |
+  | Elevation | `shadow-card` (in-flow cards) and `shadow-pop` (menus, dialogs) only |
+  | Fonts | Schibsted Grotesk (display), IBM Plex Sans (body), IBM Plex Mono (timer, dates, counts) |
+  | `eyebrow` | Utility for small uppercase mono labels |
 
-  The signature element is the meeting-room "speaking ring" (a 15-minute dial).
+  The signature element is the meeting-room "speaking ring" (a 15-minute dial with a tick per minute).
 - Use explicit `grid-cols-1` on page grids below their breakpoint, otherwise wide content
   overflows on phones.
 - The CMS ships English only (no i18n). This is a documented deviation.
