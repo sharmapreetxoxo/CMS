@@ -14,9 +14,12 @@ services:
   postgres:
     restart: unless-stopped
 
+  # inbox only on the VM's localhost; open it through an SSH tunnel:
+  #   ssh -i <key> -L 8025:localhost:8025 azureuser@<vm-ip>  →  http://localhost:8025
   mailpit:
     restart: unless-stopped
-    ports: !reset []
+    ports: !override
+      - "127.0.0.1:8025:8025"
 
   auth-service:
     restart: unless-stopped
