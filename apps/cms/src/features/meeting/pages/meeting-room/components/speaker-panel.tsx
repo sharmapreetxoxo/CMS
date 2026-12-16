@@ -27,14 +27,14 @@ type Props = {
 export function SpeakerPanel(props: Props) {
   const { speaker, update, tasks } = props;
   return (
-    <section className="flex min-h-[480px] flex-col rounded-xl border bg-card">
+    <section className="flex min-h-[480px] flex-col rounded-lg border bg-card shadow-card">
       <header className="flex flex-wrap items-center gap-4 border-b px-6 py-5">
         <UserAvatar name={speaker.displayName} id={speaker.userId} size="lg" />
         <div className="min-w-40 flex-1">
-          <h2 className="truncate text-2xl font-bold">{speaker.displayName}</h2>
+          <h2 className="truncate text-2xl font-bold leading-tight">{speaker.displayName}</h2>
           <div className="mt-1 flex items-center gap-2 whitespace-nowrap text-sm text-muted-foreground">
             <RoleBadge role={speaker.role} />
-            <span>
+            <span className="font-mono text-xs">
               Turn {props.position.index + 1} of {props.position.total}
             </span>
           </div>
@@ -60,9 +60,9 @@ export function SpeakerPanel(props: Props) {
         >
           <div className="space-y-5 px-6 py-5 lg:border-r">
             <div className="flex items-baseline justify-between">
-              <h3 className="font-sans text-sm font-semibold tracking-normal">Stand-up update</h3>
+              <h3 className="eyebrow text-muted-foreground">Stand-up update</h3>
               {update ? (
-                <span className="text-xs text-muted-foreground">Posted {formatTime(update.updatedAt)}</span>
+                <span className="font-mono text-xs text-muted-foreground">Posted {formatTime(update.updatedAt)}</span>
               ) : null}
             </div>
             {update ? (
@@ -70,8 +70,8 @@ export function SpeakerPanel(props: Props) {
                 <UpdateLine label="Yesterday" text={update.yesterday} />
                 <UpdateLine label="Today" text={update.today} />
                 {update.blockers.trim() ? (
-                  <div className="rounded-lg border border-status-blocked/25 bg-status-blocked/6 px-4 py-3">
-                    <dt className="text-xs font-semibold text-status-blocked">Blocked by</dt>
+                  <div className="rounded-md border border-status-blocked/25 bg-status-blocked/6 px-4 py-3">
+                    <dt className="eyebrow text-status-blocked-ink">Blocked by</dt>
                     <dd className="mt-1 text-sm">{update.blockers}</dd>
                   </div>
                 ) : (
@@ -79,7 +79,7 @@ export function SpeakerPanel(props: Props) {
                 )}
               </dl>
             ) : (
-              <p className="rounded-lg bg-muted px-4 py-6 text-center text-sm text-muted-foreground">
+              <p className="rounded-md border border-dashed border-input px-4 py-6 text-center text-sm text-muted-foreground">
                 No update posted yet. {speaker.displayName.split(" ")[0]} can share it out loud, or post
                 from the app.
               </p>
@@ -88,8 +88,8 @@ export function SpeakerPanel(props: Props) {
 
           <div className="space-y-3 px-6 py-5">
             <div className="flex items-center justify-between">
-              <h3 className="font-sans text-sm font-semibold tracking-normal">
-                Open tasks <span className="text-muted-foreground">({tasks.length})</span>
+              <h3 className="eyebrow text-muted-foreground">
+                Open tasks <span className="text-foreground">{tasks.length}</span>
               </h3>
               {props.canAssign ? (
                 <Button variant="ghost" size="sm" onClick={props.onAssign}>
@@ -98,13 +98,13 @@ export function SpeakerPanel(props: Props) {
               ) : null}
             </div>
             {tasks.length === 0 ? (
-              <p className="rounded-lg border border-dashed px-4 py-6 text-center text-sm text-muted-foreground">
+              <p className="rounded-md border border-dashed border-input px-4 py-6 text-center text-sm text-muted-foreground">
                 Nothing open. Assign something for today.
               </p>
             ) : (
               <ul className="space-y-2">
                 {tasks.map((task) => (
-                  <li key={task.id} className="rounded-lg border px-3 py-2.5">
+                  <li key={task.id} className="rounded-md border bg-card px-3 py-2.5 transition-colors hover:border-foreground/20">
                     <div className="flex items-start justify-between gap-3">
                       <p className="text-sm font-medium leading-snug">{task.title}</p>
                       <PriorityBars priority={task.priority} />
@@ -118,8 +118,8 @@ export function SpeakerPanel(props: Props) {
                       {task.dueDate ? (
                         <span
                           className={cn(
-                            "text-xs text-muted-foreground",
-                            isOverdue(task.dueDate, task.status) && "font-semibold text-status-blocked",
+                            "font-mono text-xs text-muted-foreground",
+                            isOverdue(task.dueDate, task.status) && "font-semibold text-status-blocked-ink",
                           )}
                         >
                           Due {formatDay(task.dueDate)}
@@ -140,7 +140,7 @@ export function SpeakerPanel(props: Props) {
 function UpdateLine({ label, text, muted }: { label: string; text: string; muted?: boolean }) {
   return (
     <div>
-      <dt className="text-xs font-semibold text-muted-foreground">{label}</dt>
+      <dt className="eyebrow text-muted-foreground">{label}</dt>
       <dd className={cn("mt-1 text-sm leading-relaxed", muted && "text-muted-foreground")}>
         {text.trim() || "—"}
       </dd>

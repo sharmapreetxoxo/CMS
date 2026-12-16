@@ -32,10 +32,10 @@ export default function MeetingRoomPage() {
   return (
     <div>
       {/* header */}
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div className="mb-7 flex flex-wrap items-end justify-between gap-4 border-b pb-5">
         <div>
-          <p className="text-sm text-muted-foreground">{formatLongDay(date)}</p>
-          <h1 className="mt-1 flex flex-wrap items-center gap-3 text-3xl font-extrabold">
+          <p className="eyebrow text-muted-foreground">{formatLongDay(date)}</p>
+          <h1 className="mt-1.5 flex flex-wrap items-center gap-3 text-[1.75rem] font-extrabold leading-tight sm:text-3xl">
             {m.team?.name} stand-up
             <MeetingStatusChip status={ringStatus} startedAt={m.meeting?.startedAt ?? null} />
           </h1>
@@ -70,7 +70,7 @@ export default function MeetingRoomPage() {
         <div className="grid grid-cols-1 gap-8 xl:grid-cols-[380px_minmax(0,1fr)]">
           {/* left: the ring */}
           <div className="space-y-6">
-            <div className="rounded-xl border bg-card py-6">
+            <div className="rounded-lg border bg-card py-6 shadow-card">
               <SpeakingRing
                 speakers={m.speakers}
                 currentIndex={m.speakerIndex}
@@ -80,13 +80,13 @@ export default function MeetingRoomPage() {
                 onSelect={m.goTo}
               />
               <div className="mx-6 mt-4">
-                <div className="flex justify-between text-xs text-muted-foreground">
-                  <span>Updates posted</span>
-                  <span className="font-semibold text-foreground">
+                <div className="flex items-baseline justify-between text-muted-foreground">
+                  <span className="eyebrow">Updates posted</span>
+                  <span className="font-mono text-xs font-medium text-foreground">
                     {posted} of {m.speakers.length}
                   </span>
                 </div>
-                <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-muted">
+                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-foreground/8">
                   <div
                     className="h-full rounded-full bg-primary transition-[width] duration-500"
                     style={{ width: `${(posted / m.speakers.length) * 100}%` }}
@@ -95,11 +95,11 @@ export default function MeetingRoomPage() {
               </div>
             </div>
 
-            <section className="rounded-xl border bg-card p-5">
+            <section className="rounded-lg border bg-card p-5 shadow-card">
               <h2 className="flex items-center gap-2 font-sans text-sm font-semibold tracking-normal">
                 <OctagonAlert className="size-4 text-status-blocked" />
                 Blocked right now
-                <span className="text-muted-foreground">({m.blocked.length})</span>
+                <span className="font-mono text-xs font-medium text-muted-foreground">{m.blocked.length}</span>
               </h2>
               {m.blocked.length === 0 ? (
                 <p className="mt-3 text-sm text-muted-foreground">Nothing is blocked. Keep it that way.</p>
@@ -160,7 +160,7 @@ export default function MeetingRoomPage() {
 function MeetingStatusChip({ status, startedAt }: { status: string; startedAt: string | null }) {
   if (status === "live") {
     return (
-      <span className="inline-flex items-center gap-2 rounded-full bg-sunrise px-3 py-1 font-sans text-xs font-bold text-sunrise-foreground">
+      <span className="inline-flex items-center gap-2 rounded-md bg-sunrise px-2.5 py-1 font-sans text-xs font-bold tracking-normal text-sunrise-foreground">
         <span className="size-2 animate-pulse rounded-full bg-sunrise-foreground" />
         Live{startedAt ? ` since ${formatTime(startedAt)}` : ""}
       </span>
@@ -169,8 +169,8 @@ function MeetingStatusChip({ status, startedAt }: { status: string; startedAt: s
   return (
     <span
       className={cn(
-        "rounded-full px-3 py-1 font-sans text-xs font-semibold",
-        status === "ended" ? "bg-accent text-accent-foreground" : "bg-muted text-muted-foreground",
+        "rounded-md px-2.5 py-1 font-sans text-xs font-semibold tracking-normal",
+        status === "ended" ? "bg-accent text-accent-foreground" : "bg-foreground/6 text-muted-foreground",
       )}
     >
       {status === "ended" ? "Done for today" : "Not started"}
@@ -181,10 +181,10 @@ function MeetingStatusChip({ status, startedAt }: { status: string; startedAt: s
 function MeetingSkeleton() {
   return (
     <div>
-      <Skeleton className="mb-8 h-12 w-80" />
+      <Skeleton className="mb-7 h-14 w-80" />
       <div className="grid grid-cols-1 gap-8 xl:grid-cols-[380px_minmax(0,1fr)]">
-        <Skeleton className="h-[440px] rounded-xl" />
-        <Skeleton className="h-[480px] rounded-xl" />
+        <Skeleton className="h-[440px] rounded-lg" />
+        <Skeleton className="h-[480px] rounded-lg" />
       </div>
     </div>
   );

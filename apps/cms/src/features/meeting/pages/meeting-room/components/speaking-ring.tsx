@@ -26,7 +26,8 @@ type Props = {
 
 /**
  * The stand-up as a circle: everyone sits around a 15-minute dial.
- * The arc fills as time passes; the person speaking is lifted and ringed in sunrise.
+ * One tick per minute (heavier every five). The arc fills as time passes; the person
+ * speaking is lifted and ringed in sunrise.
  */
 export function SpeakingRing({ speakers, currentIndex, postedIds, elapsed, status, onSelect }: Props) {
   const progress = Math.min(1, elapsed / TIMEBOX_SECONDS);
@@ -38,20 +39,23 @@ export function SpeakingRing({ speakers, currentIndex, postedIds, elapsed, statu
     <div className="relative mx-auto aspect-square w-full" style={{ maxWidth: SIZE }}>
       <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="absolute inset-0" aria-hidden>
         {/* seat ring */}
-        <circle cx={SIZE / 2} cy={SIZE / 2} r={RADIUS} fill="none" stroke="var(--border)" strokeDasharray="2 6" />
-        {/* dial track + 5-minute ticks */}
+        <circle cx={SIZE / 2} cy={SIZE / 2} r={RADIUS} fill="none" stroke="var(--input)" strokeDasharray="1 6" />
+        {/* dial face + track + one tick per minute */}
+        <circle cx={SIZE / 2} cy={SIZE / 2} r={DIAL - 6} fill="var(--background)" />
         <circle cx={SIZE / 2} cy={SIZE / 2} r={DIAL} fill="none" stroke="var(--muted)" strokeWidth={12} />
-        {[0, 1, 2].map((i) => {
-          const a = (i / 3) * 2 * Math.PI - Math.PI / 2;
+        {Array.from({ length: 15 }, (_, i) => {
+          const a = (i / 15) * 2 * Math.PI - Math.PI / 2;
+          const major = i % 5 === 0;
           return (
             <line
               key={i}
-              x1={SIZE / 2 + Math.cos(a) * (DIAL - 10)}
-              y1={SIZE / 2 + Math.sin(a) * (DIAL - 10)}
-              x2={SIZE / 2 + Math.cos(a) * (DIAL + 10)}
-              y2={SIZE / 2 + Math.sin(a) * (DIAL + 10)}
-              stroke="var(--input)"
-              strokeWidth={2}
+              x1={SIZE / 2 + Math.cos(a) * (DIAL + 9)}
+              y1={SIZE / 2 + Math.sin(a) * (DIAL + 9)}
+              x2={SIZE / 2 + Math.cos(a) * (DIAL + (major ? 17 : 13))}
+              y2={SIZE / 2 + Math.sin(a) * (DIAL + (major ? 17 : 13))}
+              stroke={major ? "var(--foreground)" : "var(--input)"}
+              strokeWidth={major ? 2 : 1.25}
+              strokeLinecap="round"
             />
           );
         })}
@@ -75,13 +79,13 @@ export function SpeakingRing({ speakers, currentIndex, postedIds, elapsed, statu
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
         <span
           className={cn(
-            "font-display text-5xl font-extrabold tabular-nums tracking-tight",
+            "font-mono text-5xl font-medium tabular-nums tracking-[-0.04em]",
             overtime && "text-status-blocked",
           )}
         >
           {mmss(elapsed)}
         </span>
-        <span className="mt-1 text-xs text-muted-foreground">
+        <span className="eyebrow mt-1.5 text-muted-foreground">
           {status === "live"
             ? overtime
               ? "Over the 15 min timebox"
@@ -95,7 +99,7 @@ export function SpeakingRing({ speakers, currentIndex, postedIds, elapsed, statu
             key={current.userId}
             initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mt-3 max-w-36 truncate rounded-full bg-sunrise-soft px-3 py-1 text-xs font-semibold text-sunrise-foreground"
+            className="mt-3 max-w-36 truncate rounded-md bg-sunrise-soft px-2.5 py-1 text-xs font-semibold text-sunrise-foreground"
           >
             {current.displayName.split(" ")[0]} is speaking
           </motion.span>
