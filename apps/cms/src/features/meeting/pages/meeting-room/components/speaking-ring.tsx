@@ -42,7 +42,7 @@ export function SpeakingRing({ speakers, currentIndex, postedIds, elapsed, statu
         <circle cx={SIZE / 2} cy={SIZE / 2} r={RADIUS} fill="none" stroke="var(--input)" strokeDasharray="1 6" />
         {/* dial face + track + one tick per minute */}
         <circle cx={SIZE / 2} cy={SIZE / 2} r={DIAL - 6} fill="var(--background)" />
-        <circle cx={SIZE / 2} cy={SIZE / 2} r={DIAL} fill="none" stroke="var(--muted)" strokeWidth={12} />
+        <circle cx={SIZE / 2} cy={SIZE / 2} r={DIAL} fill="none" stroke="var(--border)" strokeWidth={12} />
         {Array.from({ length: 15 }, (_, i) => {
           const a = (i / 15) * 2 * Math.PI - Math.PI / 2;
           const major = i % 5 === 0;
@@ -53,7 +53,8 @@ export function SpeakingRing({ speakers, currentIndex, postedIds, elapsed, statu
               y1={SIZE / 2 + Math.sin(a) * (DIAL + 9)}
               x2={SIZE / 2 + Math.cos(a) * (DIAL + (major ? 17 : 13))}
               y2={SIZE / 2 + Math.sin(a) * (DIAL + (major ? 17 : 13))}
-              stroke={major ? "var(--foreground)" : "var(--input)"}
+              stroke={major ? "var(--foreground)" : "var(--muted-foreground)"}
+              strokeOpacity={major ? 1 : 0.5}
               strokeWidth={major ? 2 : 1.25}
               strokeLinecap="round"
             />
