@@ -24,9 +24,9 @@ export default function SettingsPage() {
       {prefs.error ? (
         <ErrorState error={prefs.error} onRetry={() => void prefs.refetch()} />
       ) : prefs.isLoading || !prefs.data ? (
-        <Skeleton className="h-40 rounded-xl" />
+        <Skeleton className="h-40 rounded-lg" />
       ) : (
-        <div className="divide-y rounded-xl border bg-card">
+        <div className="divide-y rounded-lg border bg-card shadow-card">
           <PrefRow
             id="pref-task"
             title="New task emails"
@@ -48,7 +48,7 @@ export default function SettingsPage() {
         <section className="mt-10">
           <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h2 className="text-xl font-bold">Sent emails</h2>
+              <h2 className="text-xl font-bold leading-tight">Sent emails</h2>
               <p className="text-sm text-muted-foreground">
                 Each email is sent once, even if a job is retried. Locally they land in{" "}
                 <a className="inline-flex items-center gap-1 font-medium text-primary hover:underline" href="http://localhost:8025" target="_blank" rel="noreferrer">
@@ -62,15 +62,15 @@ export default function SettingsPage() {
             </Button>
           </div>
           {emails.isLoading ? (
-            <Skeleton className="h-48 rounded-xl" />
+            <Skeleton className="h-48 rounded-lg" />
           ) : !emails.data?.length ? (
-            <p className="rounded-xl border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">
+            <p className="rounded-lg border border-dashed border-input px-4 py-8 text-center text-sm text-muted-foreground">
               No emails yet. Assign a task or send an invite.
             </p>
           ) : (
-            <div className="overflow-x-auto rounded-xl border bg-card">
+            <div className="overflow-x-auto rounded-lg border bg-card shadow-card">
               <table className="w-full text-sm">
-                <thead className="border-b text-left text-xs text-muted-foreground">
+                <thead className="eyebrow border-b bg-background/60 text-left text-muted-foreground">
                   <tr>
                     <th className="px-4 py-2.5 font-medium">Email</th>
                     <th className="px-4 py-2.5 font-medium">To</th>
@@ -89,10 +89,10 @@ export default function SettingsPage() {
                       <td className="px-4 py-2.5">
                         <span
                           className={cn(
-                            "rounded-full px-2 py-0.5 text-xs font-semibold",
-                            e.status === "sent" && "bg-status-done/10 text-status-done",
-                            e.status === "failed" && "bg-status-blocked/10 text-status-blocked",
-                            e.status === "sending" && "bg-muted text-muted-foreground",
+                            "whitespace-nowrap rounded-sm px-2 py-0.5 text-xs font-semibold",
+                            e.status === "sent" && "bg-status-done/12 text-status-done-ink",
+                            e.status === "failed" && "bg-status-blocked/10 text-status-blocked-ink",
+                            e.status === "sending" && "bg-foreground/6 text-muted-foreground",
                           )}
                           title={e.error ?? undefined}
                         >
@@ -100,7 +100,7 @@ export default function SettingsPage() {
                           {e.attempts > 1 ? ` · ${e.attempts} tries` : ""}
                         </span>
                       </td>
-                      <td className="px-4 py-2.5 text-right text-muted-foreground">{timeAgo(e.createdAt)}</td>
+                      <td className="whitespace-nowrap px-4 py-2.5 text-right font-mono text-xs text-muted-foreground">{timeAgo(e.createdAt)}</td>
                     </tr>
                   ))}
                 </tbody>

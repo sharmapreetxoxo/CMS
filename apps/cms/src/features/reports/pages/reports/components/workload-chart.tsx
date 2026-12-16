@@ -22,7 +22,7 @@ export function WorkloadChart({ workload }: { workload: Row[] }) {
   const height = Math.max(160, workload.length * 44 + 30);
 
   return (
-    <section className="rounded-xl border bg-card p-5">
+    <section className="rounded-lg border bg-card shadow-card p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="font-sans text-sm font-semibold tracking-normal">Workload by person</h2>
@@ -62,12 +62,12 @@ export function WorkloadChart({ workload }: { workload: Row[] }) {
                 axisLine={false}
               />
               <Tooltip
-                cursor={{ fill: "var(--muted)" }}
+                cursor={{ fill: "var(--background)" }}
                 content={({ active, payload }) => {
                   const r = payload?.[0]?.payload as Row | undefined;
                   if (!active || !r) return null;
                   return (
-                    <div className="rounded-md border bg-popover px-3 py-2 text-xs shadow-md">
+                    <div className="rounded-md border bg-popover px-3 py-2 text-xs shadow-pop">
                       <p className="mb-1 font-semibold">{r.displayName}</p>
                       {CHART_STATUS_ORDER.map((s) => (
                         <p key={s} className="flex items-center gap-2 text-muted-foreground">
@@ -88,7 +88,7 @@ export function WorkloadChart({ workload }: { workload: Row[] }) {
                   fill={COLOR[s]}
                   stroke="var(--card)"
                   strokeWidth={2}
-                  radius={i === CHART_STATUS_ORDER.length - 1 ? [0, 4, 4, 0] : 0}
+                  radius={i === CHART_STATUS_ORDER.length - 1 ? [0, 3, 3, 0] : 0}
                 />
               ))}
             </BarChart>
@@ -97,7 +97,7 @@ export function WorkloadChart({ workload }: { workload: Row[] }) {
       ) : (
         <div className="mt-3 overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="text-left text-xs text-muted-foreground">
+            <thead className="eyebrow text-left text-muted-foreground">
               <tr>
                 <th className="py-2 font-medium">Person</th>
                 {CHART_STATUS_ORDER.map((s) => (
@@ -112,7 +112,7 @@ export function WorkloadChart({ workload }: { workload: Row[] }) {
                 <tr key={r.userId}>
                   <td className="py-2">{r.displayName}</td>
                   {CHART_STATUS_ORDER.map((s) => (
-                    <td key={s} className="py-2 text-right tabular-nums">
+                    <td key={s} className="py-2 text-right font-mono tabular-nums">
                       {r[KEY[s]]}
                     </td>
                   ))}

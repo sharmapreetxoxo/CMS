@@ -13,13 +13,13 @@ export function DailyBars(props: {
 }) {
   const total = props.data.reduce((a, p) => a + p.value, 0);
   return (
-    <section className="rounded-xl border bg-card p-5">
+    <section className="rounded-lg border bg-card shadow-card p-5">
       <div className="flex items-baseline justify-between gap-3">
         <div>
           <h2 className="font-sans text-sm font-semibold tracking-normal">{props.title}</h2>
           <p className="text-xs text-muted-foreground">{props.subtitle}</p>
         </div>
-        <span className="text-2xl font-bold tabular-nums">{total}</span>
+        <span className="font-mono text-2xl font-medium tabular-nums tracking-tight">{total}</span>
       </div>
       <div className="mt-4 h-48">
         <ResponsiveContainer width="100%" height="100%">
@@ -41,12 +41,12 @@ export function DailyBars(props: {
               axisLine={false}
             />
             <Tooltip
-              cursor={{ fill: "var(--muted)" }}
+              cursor={{ fill: "var(--background)" }}
               content={({ active, payload }) => {
                 const p = payload?.[0]?.payload as Point | undefined;
                 if (!active || !p) return null;
                 return (
-                  <div className="rounded-md border bg-popover px-3 py-2 text-xs shadow-md">
+                  <div className="rounded-md border bg-popover px-3 py-2 text-xs shadow-pop">
                     <p className="font-semibold">{formatDay(p.date)}</p>
                     <p className="text-muted-foreground">
                       {p.value} {props.unit}
@@ -55,7 +55,7 @@ export function DailyBars(props: {
                 );
               }}
             />
-            <Bar dataKey="value" fill={props.color} radius={[4, 4, 0, 0]} maxBarSize={28} />
+            <Bar dataKey="value" fill={props.color} radius={[3, 3, 0, 0]} maxBarSize={28} />
           </BarChart>
         </ResponsiveContainer>
       </div>

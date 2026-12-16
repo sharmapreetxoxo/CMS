@@ -37,9 +37,9 @@ export default function ReportsPage() {
       ) : r.isLoading || !r.report ? (
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           {[0, 1, 2, 3].map((i) => (
-            <Skeleton key={i} className="h-24 rounded-xl" />
+            <Skeleton key={i} className="h-24 rounded-lg" />
           ))}
-          <Skeleton className="h-64 rounded-xl lg:col-span-4" />
+          <Skeleton className="h-64 rounded-lg lg:col-span-4" />
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
@@ -77,7 +77,7 @@ export default function ReportsPage() {
             <WorkloadChart workload={r.report.workload} />
 
             {r.report.blocked.length > 0 ? (
-              <section className="rounded-xl border bg-card p-5">
+              <section className="rounded-lg border bg-card shadow-card p-5">
                 <h2 className="flex items-center gap-2 font-sans text-sm font-semibold tracking-normal">
                   <OctagonAlert className="size-4 text-status-blocked" /> Blocked tasks
                 </h2>
@@ -105,11 +105,11 @@ export default function ReportsPage() {
 
 function Stat(props: { label: string; value: string | number; hint: string; alert?: boolean }) {
   return (
-    <div className="rounded-xl border bg-card px-4 py-4">
+    <div className="rounded-lg border bg-card shadow-card px-4 py-4">
       <p
         className={cn(
-          "font-display text-3xl font-extrabold tabular-nums",
-          props.alert && "text-status-blocked",
+          "font-mono text-3xl font-medium tabular-nums tracking-tight",
+          props.alert && "text-status-blocked-ink",
         )}
       >
         {props.value}

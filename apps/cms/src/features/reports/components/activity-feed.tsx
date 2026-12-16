@@ -50,7 +50,7 @@ export function ActivityFeed({ teamId, limit = 20 }: { teamId: string; limit?: n
   const { data, isLoading } = useActivity(teamId, limit);
 
   return (
-    <section className="rounded-xl border bg-card p-5">
+    <section className="rounded-lg border bg-card shadow-card p-5">
       <h2 className="flex items-center gap-2 font-sans text-sm font-semibold tracking-normal">
         <ActivityIcon className="size-4 text-primary" /> Activity
       </h2>
@@ -70,7 +70,7 @@ export function ActivityFeed({ teamId, limit = 20 }: { teamId: string; limit?: n
               <p className="text-sm leading-snug">
                 <span className="font-semibold">{a.actorName || "Someone"}</span>{" "}
                 <span className="text-muted-foreground">{describe(a)}</span>
-                <span className="block text-xs text-muted-foreground/80">{timeAgo(a.createdAt)}</span>
+                <span className="block font-mono text-[0.6875rem] text-muted-foreground">{timeAgo(a.createdAt)}</span>
               </p>
             </li>
           ))}

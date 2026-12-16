@@ -13,12 +13,12 @@ export const CHART_STATUS_ORDER: TaskStatus[] = ["done", "in_progress", "blocked
 export function StatusBreakdown({ report }: { report: TeamReport }) {
   const total = report.total || 1;
   return (
-    <section className="rounded-xl border bg-card p-5">
+    <section className="rounded-lg border bg-card shadow-card p-5">
       <h2 className="font-sans text-sm font-semibold tracking-normal">Where the work is</h2>
       <p className="text-xs text-muted-foreground">{report.total} tasks in this team</p>
 
       <div className="mt-5 flex h-4 gap-0.5 overflow-hidden rounded-[4px]" role="img" aria-label={CHART_STATUS_ORDER.map((s) => `${STATUS_META[s].label} ${report.byStatus[s]}`).join(", ")}>
-        {report.total === 0 ? <div className="flex-1 bg-muted" /> : null}
+        {report.total === 0 ? <div className="flex-1 bg-foreground/8" /> : null}
         {CHART_STATUS_ORDER.map((s) =>
           report.byStatus[s] > 0 ? (
             <div
@@ -36,7 +36,7 @@ export function StatusBreakdown({ report }: { report: TeamReport }) {
           <li key={s} className="flex items-start gap-2">
             <span className={cn("mt-1.5 size-2.5 shrink-0 rounded-sm", STATUS_META[s].dot)} />
             <span>
-              <span className="block text-xl font-bold tabular-nums">{report.byStatus[s]}</span>
+              <span className="block font-mono text-xl font-medium tabular-nums tracking-tight">{report.byStatus[s]}</span>
               <span className="block text-xs text-muted-foreground">
                 {STATUS_META[s].label} · {Math.round((report.byStatus[s] / total) * 100)}%
               </span>

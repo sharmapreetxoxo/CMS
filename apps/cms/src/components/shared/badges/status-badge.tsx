@@ -44,7 +44,7 @@ const ROLE_STYLE: Record<TeamRole, string> = {
   admin: "bg-primary text-primary-foreground",
   scrum_master: "bg-sunrise-soft text-sunrise-foreground",
   member: "bg-accent text-accent-foreground",
-  viewer: "bg-muted text-muted-foreground",
+  viewer: "bg-foreground/6 text-muted-foreground",
 };
 
 export function RoleBadge({ role }: { role: TeamRole }) {
