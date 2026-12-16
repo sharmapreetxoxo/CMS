@@ -3,51 +3,60 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
-  StandUp design tokens.
-  Spruce = the brand (sidebar, primary actions). Sunrise = "live / now" moments only.
-  Status colors are fixed meanings used on the board, badges and charts.
+  StandUp design tokens: "instrument panel on paper".
+  Warm paper neutrals and graphite ink; pine = the brand (sidebar, primary actions).
+  Sunrise = "live / now" moments only. Status colours are fixed meanings used on the
+  board, badges and charts; the *-ink variants are the text-safe (4.5:1) versions.
 */
 :root {
-  --radius: 0.875rem;
+  --radius: 0.5rem;
 
-  --background: #f6f7fb;
-  --foreground: #1b1f3b;
+  --background: #f4f3ee;
+  --foreground: #191c1a;
   --card: #ffffff;
-  --card-foreground: #1b1f3b;
+  --card-foreground: #191c1a;
   --popover: #ffffff;
-  --popover-foreground: #1b1f3b;
-  --primary: #12584f;
+  --popover-foreground: #191c1a;
+  --primary: #1d5c4c;
   --primary-foreground: #ffffff;
-  --secondary: #edf0f6;
-  --secondary-foreground: #1b1f3b;
-  --muted: #eef1f6;
-  --muted-foreground: #626a85;
-  --accent: #e7f2ef;
-  --accent-foreground: #0e3b36;
-  --destructive: #d93d42;
+  --secondary: #ecebe4;
+  --secondary-foreground: #191c1a;
+  --muted: #ecebe4;
+  --muted-foreground: #5c5f58;
+  --accent: #e3eee9;
+  --accent-foreground: #133d33;
+  --destructive: #c93a33;
   --destructive-foreground: #ffffff;
-  --border: #e1e5ee;
-  --input: #d6dbe7;
-  --ring: #12584f;
+  --border: #dedbd2;
+  --input: #cfccc1;
+  --ring: #1d5c4c;
 
-  --sidebar: #0e3b36;
-  --sidebar-foreground: #d8ebe6;
-  --sidebar-muted: #8fb3ab;
-  --sidebar-active: #185a51;
+  --sidebar: #121a17;
+  --sidebar-foreground: #c9d3ce;
+  --sidebar-muted: #84918b;
+  --sidebar-active: #1f2a26;
 
-  --sunrise: #ffb547;
-  --sunrise-soft: #fff3df;
-  --sunrise-foreground: #6b3f00;
+  --sunrise: #f4a53a;
+  --sunrise-soft: #fcefd9;
+  --sunrise-foreground: #6a3d00;
 
-  --status-todo: #8a94a6;
-  --status-progress: #2f6fed;
-  --status-blocked: #e5484d;
-  --status-done: #2ba471;
+  --status-todo: #8c8f87;
+  --status-progress: #3b6bd6;
+  --status-blocked: #d6453d;
+  --status-done: #2e9465;
+  --status-todo-ink: #4e524b;
+  --status-progress-ink: #2f58b5;
+  --status-blocked-ink: #b2342d;
+  --status-done-ink: #1e6e4a;
+
+  --elev-card: 0 1px 0 rgb(25 28 26 / 0.04), 0 1px 2px rgb(25 28 26 / 0.04);
+  --elev-pop: 0 1px 2px rgb(25 28 26 / 0.06), 0 12px 32px -12px rgb(25 28 26 / 0.22);
 }
 
 @theme inline {
-  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Bricolage Grotesque", "Instrument Sans", ui-sans-serif, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Schibsted Grotesk", "IBM Plex Sans", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -82,11 +91,18 @@
   --color-status-progress: var(--status-progress);
   --color-status-blocked: var(--status-blocked);
   --color-status-done: var(--status-done);
+  --color-status-todo-ink: var(--status-todo-ink);
+  --color-status-progress-ink: var(--status-progress-ink);
+  --color-status-blocked-ink: var(--status-blocked-ink);
+  --color-status-done-ink: var(--status-done-ink);
 
-  --radius-sm: calc(var(--radius) - 6px);
-  --radius-md: calc(var(--radius) - 4px);
+  --shadow-card: var(--elev-card);
+  --shadow-pop: var(--elev-pop);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 6px);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
 @layer base {
@@ -98,13 +114,18 @@
   }
   body {
     @apply bg-background text-foreground font-sans;
-    font-feature-settings: "ss01";
+    font-size: 0.9375rem;
+    line-height: 1.5;
   }
   h1,
   h2,
   h3 {
     @apply font-display;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
   }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-ring;
@@ -130,11 +151,20 @@
 @keyframes live-pulse {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgb(255 181 71 / 0.55);
+    box-shadow: 0 0 0 0 rgb(244 165 58 / 0.5);
   }
   50% {
-    box-shadow: 0 0 0 8px rgb(255 181 71 / 0);
+    box-shadow: 0 0 0 8px rgb(244 165 58 / 0);
   }
+}
+
+/* Small uppercase mono label: team · date eyebrows, column counts, metadata. */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 @media (prefers-reduced-motion: reduce) {
