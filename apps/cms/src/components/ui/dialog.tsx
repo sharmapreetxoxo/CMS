@@ -15,10 +15,10 @@ export function DialogContent({
 }: ComponentProps<typeof DialogPrimitive.Content> & { side?: "center" | "right" }) {
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-foreground/30 backdrop-blur-[2px] data-[state=open]:animate-[fade-in_150ms_ease-out]" />
+      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-foreground/40 data-[state=open]:animate-[fade-in_150ms_ease-out]" />
       <DialogPrimitive.Content
         className={cn(
-          "fixed z-50 bg-card shadow-2xl shadow-foreground/10 focus:outline-none",
+          "fixed z-50 bg-card shadow-pop focus:outline-none",
           side === "right"
             ? "inset-y-0 right-0 flex w-full max-w-lg flex-col border-l data-[state=open]:animate-[slide-in-right_220ms_cubic-bezier(.2,.8,.2,1)]"
             : "left-1/2 top-1/2 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-xl border p-6 data-[state=open]:animate-[pop-in_160ms_ease-out]",
@@ -27,7 +27,7 @@ export function DialogContent({
         {...props}
       >
         {children}
-        <DialogPrimitive.Close className="absolute right-4 top-4 rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground">
+        <DialogPrimitive.Close className="absolute right-4 top-4 rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-foreground/6 hover:text-foreground">
           <X className="size-4" />
           <span className="sr-only">Close</span>
         </DialogPrimitive.Close>
@@ -42,7 +42,7 @@ export function DialogHeader({ className, ...props }: ComponentProps<"div">) {
 
 export function DialogTitle({ className, ...props }: ComponentProps<typeof DialogPrimitive.Title>) {
   return (
-    <DialogPrimitive.Title className={cn("text-xl font-bold", className)} {...props} />
+    <DialogPrimitive.Title className={cn("text-xl font-bold leading-tight", className)} {...props} />
   );
 }
 

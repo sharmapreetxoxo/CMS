@@ -2,20 +2,20 @@ import type { TaskPriority, TaskStatus } from "@/data/models/task/task.model";
 import type { TeamRole } from "@/data/models/team/team.model";
 
 export const STATUS_META: Record<TaskStatus, { label: string; dot: string; soft: string; text: string }> = {
-  todo: { label: "To do", dot: "bg-status-todo", soft: "bg-status-todo/12", text: "text-[#4d5568]" },
+  todo: { label: "To do", dot: "bg-status-todo", soft: "bg-status-todo/15", text: "text-status-todo-ink" },
   in_progress: {
     label: "In progress",
     dot: "bg-status-progress",
     soft: "bg-status-progress/10",
-    text: "text-status-progress",
+    text: "text-status-progress-ink",
   },
   blocked: {
     label: "Blocked",
     dot: "bg-status-blocked",
     soft: "bg-status-blocked/10",
-    text: "text-status-blocked",
+    text: "text-status-blocked-ink",
   },
-  done: { label: "Done", dot: "bg-status-done", soft: "bg-status-done/10", text: "text-status-done" },
+  done: { label: "Done", dot: "bg-status-done", soft: "bg-status-done/12", text: "text-status-done-ink" },
 };
 
 export const STATUS_ORDER: TaskStatus[] = ["todo", "in_progress", "blocked", "done"];

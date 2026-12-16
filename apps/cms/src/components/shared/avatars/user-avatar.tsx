@@ -2,12 +2,12 @@ import { cn, initials } from "@/lib/utils";
 
 // Six calm tints; a person always gets the same one (hash of their id).
 const TINTS = [
-  "bg-[#dcefe9] text-[#0e3b36]",
-  "bg-[#e3e8fb] text-[#283a8f]",
-  "bg-[#fbe7d6] text-[#7a3b0c]",
-  "bg-[#f3e1f2] text-[#6b2468]",
-  "bg-[#e6f0d8] text-[#3b5a12]",
-  "bg-[#fde4e4] text-[#8a1f24]",
+  "bg-[#e3eee9] text-[#133d33]",
+  "bg-[#e4e9f7] text-[#2a3f86]",
+  "bg-[#f7e6d4] text-[#6e3a10]",
+  "bg-[#efe3ec] text-[#622a5c]",
+  "bg-[#e7edda] text-[#3a5418]",
+  "bg-[#f6e2df] text-[#86271f]",
 ];
 
 function tintFor(seed: string) {

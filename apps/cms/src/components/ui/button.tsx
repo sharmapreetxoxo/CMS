@@ -4,22 +4,22 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-semibold transition-[background-color,color,box-shadow,transform] active:translate-y-px disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-semibold transition-[background-color,border-color,color,box-shadow,transform] duration-150 active:translate-y-px disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90",
-        sunrise: "bg-sunrise text-sunrise-foreground hover:bg-sunrise/85",
+        default: "bg-primary text-primary-foreground shadow-card hover:bg-primary/90",
+        sunrise: "bg-sunrise text-sunrise-foreground shadow-card hover:bg-sunrise/85",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
-        outline: "border border-input bg-card hover:bg-muted",
+        outline: "border border-input bg-card shadow-card hover:border-foreground/25 hover:bg-background",
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/70",
-        ghost: "hover:bg-muted",
+        ghost: "text-foreground hover:bg-foreground/6",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
-        default: "h-9 px-4",
+        default: "h-9 px-3.5",
         sm: "h-8 px-3 text-xs",
-        lg: "h-11 px-6 text-base",
+        lg: "h-11 px-5 text-[0.9375rem]",
         icon: "size-9",
       },
     },

@@ -8,7 +8,7 @@ export function StatusBadge({ status, className }: { status: TaskStatus; classNa
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold",
+        "inline-flex items-center gap-1.5 whitespace-nowrap rounded-sm px-2 py-0.5 text-xs font-semibold",
         meta.soft,
         meta.text,
         className,
@@ -31,7 +31,7 @@ export function PriorityBars({ priority }: { priority: TaskPriority }) {
           className={cn(
             "w-1 rounded-sm",
             n === 1 ? "h-1.5" : n === 2 ? "h-2.5" : "h-3.5",
-            n <= bars ? (priority === "high" ? "bg-status-blocked" : "bg-foreground/70") : "bg-border",
+            n <= bars ? (priority === "high" ? "bg-status-blocked" : "bg-foreground/70") : "bg-foreground/12",
           )}
         />
       ))}
@@ -49,7 +49,7 @@ const ROLE_STYLE: Record<TeamRole, string> = {
 
 export function RoleBadge({ role }: { role: TeamRole }) {
   return (
-    <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-semibold", ROLE_STYLE[role])}>
+    <span className={cn("whitespace-nowrap rounded-sm px-2 py-0.5 text-xs font-semibold", ROLE_STYLE[role])}>
       {ROLE_LABEL[role]}
     </span>
   );
