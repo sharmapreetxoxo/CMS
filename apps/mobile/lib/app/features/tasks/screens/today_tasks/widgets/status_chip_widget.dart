@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../../../../data/models/task/task_status.dart';
+import '../../../../../utils/constants/app_sizes.dart';
 
-/// Status pill. Its color slides to the new status when the task moves.
+/// Status badge. Its color slides to the new status when the task moves.
 class StatusChipWidget extends StatelessWidget {
   const StatusChipWidget({super.key, required this.status, this.isSaving = false});
 
@@ -12,10 +13,10 @@ class StatusChipWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 250),
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
       decoration: BoxDecoration(
         color: status.color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(99),
+        borderRadius: BorderRadius.circular(AppSizes.radiusXs),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -34,10 +35,10 @@ class StatusChipWidget extends StatelessWidget {
           const SizedBox(width: 6),
           Text(
             status.label,
-            style: TextStyle(color: status.color, fontWeight: FontWeight.w600, fontSize: 13),
+            style: TextStyle(color: status.inkColor, fontWeight: FontWeight.w600, fontSize: 13),
           ),
           const SizedBox(width: 2),
-          Icon(Icons.expand_more_rounded, size: 16, color: status.color),
+          Icon(Icons.expand_more_rounded, size: 16, color: status.inkColor),
         ],
       ),
     );

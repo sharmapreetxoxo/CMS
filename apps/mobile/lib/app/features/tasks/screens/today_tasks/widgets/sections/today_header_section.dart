@@ -6,9 +6,6 @@ import '../../../../../../utils/formatters/date_formatter.dart';
 import '../../../../../../utils/theme/app_theme.dart';
 import '../../../../controllers/today_tasks_controller.dart';
 
-const _sprucePale = Color(0xFF9DB8B3);
-const _ringTrack = Color(0xFF1E5A52);
-
 /// Greeting, today's date and a ring that fills as tasks get done.
 class TodayHeaderSection extends StatelessWidget {
   const TodayHeaderSection({super.key, required this.controller});
@@ -36,7 +33,7 @@ class TodayHeaderSection extends StatelessWidget {
               IconButton(
                 tooltip: 'sign_out'.tr,
                 onPressed: controller.signOut,
-                icon: const Icon(Icons.logout_rounded, color: _sprucePale),
+                icon: const Icon(Icons.logout_rounded, color: AppColors.spruceMuted),
               ),
             ],
           ),
@@ -49,7 +46,10 @@ class TodayHeaderSection extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(DateFormatter.longDay(now), style: const TextStyle(color: _sprucePale)),
+                      Text(
+                        DateFormatter.longDay(now).toUpperCase(),
+                        style: AppTheme.mono(11, color: AppColors.spruceMuted).copyWith(letterSpacing: 0.9),
+                      ),
                       const SizedBox(height: AppSizes.xs),
                       Text(
                         '${DateFormatter.greetingKey(now).tr}, ${controller.firstName}',
@@ -61,7 +61,7 @@ class TodayHeaderSection extends StatelessWidget {
                               'open': '${controller.openCount}',
                               'done': '${controller.doneCount}',
                             }),
-                            style: const TextStyle(color: _sprucePale),
+                            style: const TextStyle(color: AppColors.spruceMuted),
                           )),
                     ],
                   ),
@@ -99,13 +99,13 @@ class _ProgressRing extends StatelessWidget {
               value: v,
               strokeWidth: 7,
               strokeCap: StrokeCap.round,
-              backgroundColor: _ringTrack,
+              backgroundColor: AppColors.spruceActive,
               color: AppColors.sunrise,
             ),
             Center(
               child: Text(
                 '${(v * 100).round()}%',
-                style: AppTheme.display(18, color: Colors.white),
+                style: AppTheme.mono(16, color: Colors.white),
               ),
             ),
           ],

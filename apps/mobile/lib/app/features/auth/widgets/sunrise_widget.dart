@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../utils/constants/app_colors.dart';
 
-const _ringColor = Color(0xFF185A51);
-
 /// The StandUp sun rising over the horizon. It slides up once when it appears.
 class SunriseWidget extends StatelessWidget {
   const SunriseWidget({super.key, this.size = 220});
@@ -46,7 +44,7 @@ class SunriseWidget extends StatelessWidget {
         height: d,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          border: Border.all(color: _ringColor),
+          border: Border.all(color: AppColors.spruceActive),
         ),
       );
 }

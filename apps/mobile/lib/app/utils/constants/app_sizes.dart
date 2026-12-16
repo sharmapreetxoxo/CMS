@@ -8,9 +8,10 @@ class AppSizes {
   static const double lg = 24;
   static const double xl = 32;
 
-  static const double radiusSm = 8;
-  static const double radiusMd = 14;
-  static const double radiusLg = 22;
+  static const double radiusXs = 4; // badges and chips
+  static const double radiusSm = 6; // inputs
+  static const double radiusMd = 8; // buttons and cards
+  static const double radiusLg = 12; // sheets and dialogs
 
   static const double buttonHeight = 52;
 }

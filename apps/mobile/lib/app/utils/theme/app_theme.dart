@@ -3,13 +3,21 @@ import 'package:google_fonts/google_fonts.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_sizes.dart';
 
-/// One light theme, matching the CMS: Bricolage Grotesque for headings,
-/// Instrument Sans for everything else.
+/// One light theme, matching the CMS: Schibsted Grotesk for headings,
+/// IBM Plex Sans for everything else, IBM Plex Mono for dates and numbers.
 class AppTheme {
   AppTheme._();
 
-  static TextStyle display(double size, {Color color = AppColors.ink}) =>
-      GoogleFonts.bricolageGrotesque(fontSize: size, fontWeight: FontWeight.w800, color: color, height: 1.1);
+  static TextStyle display(double size, {Color color = AppColors.ink}) => GoogleFonts.schibstedGrotesk(
+        fontSize: size,
+        fontWeight: FontWeight.w800,
+        color: color,
+        height: 1.1,
+        letterSpacing: -size * 0.025,
+      );
+
+  static TextStyle mono(double size, {Color color = AppColors.muted, FontWeight weight = FontWeight.w500}) =>
+      GoogleFonts.ibmPlexMono(fontSize: size, fontWeight: weight, color: color);
 
   static ThemeData get light {
     final base = ThemeData(
@@ -26,11 +34,11 @@ class AppTheme {
 
     final border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(AppSizes.radiusSm),
-      borderSide: const BorderSide(color: AppColors.border),
+      borderSide: const BorderSide(color: AppColors.inputBorder),
     );
 
     return base.copyWith(
-      textTheme: GoogleFonts.instrumentSansTextTheme(base.textTheme).apply(
+      textTheme: GoogleFonts.ibmPlexSansTextTheme(base.textTheme).apply(
         bodyColor: AppColors.ink,
         displayColor: AppColors.ink,
       ),
@@ -66,6 +74,25 @@ class AppTheme {
           textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
         ),
       ),
+      cardTheme: CardThemeData(
+        color: AppColors.card,
+        elevation: 0,
+        margin: EdgeInsets.zero,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppSizes.radiusMd),
+          side: const BorderSide(color: AppColors.border),
+        ),
+      ),
+      bottomSheetTheme: const BottomSheetThemeData(
+        backgroundColor: AppColors.card,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(AppSizes.radiusLg)),
+        ),
+      ),
+      chipTheme: ChipThemeData(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppSizes.radiusSm)),
+      ),
+      dividerTheme: const DividerThemeData(color: AppColors.border, thickness: 1),
       snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating),
     );
   }

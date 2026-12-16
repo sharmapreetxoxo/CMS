@@ -5,6 +5,7 @@ import '../../../../../data/models/task/task_status.dart';
 import '../../../../../utils/constants/app_colors.dart';
 import '../../../../../utils/constants/app_sizes.dart';
 import '../../../../../utils/formatters/date_formatter.dart';
+import '../../../../../utils/theme/app_theme.dart';
 import '../../../controllers/today_tasks_controller.dart';
 import 'bottom_sheets/blocked_reason_bottom_sheet.dart';
 import 'bottom_sheets/status_bottom_sheet.dart';
@@ -91,7 +92,7 @@ class TaskCardWidget extends StatelessWidget {
                             const SizedBox(height: AppSizes.sm),
                             Text(
                               task.blockedReason!,
-                              style: const TextStyle(color: AppColors.blocked, fontSize: 13),
+                              style: const TextStyle(color: AppColors.blockedInk, fontSize: 13),
                             ),
                           ],
                           const SizedBox(height: AppSizes.md),
@@ -105,10 +106,10 @@ class TaskCardWidget extends StatelessWidget {
                               if (due != null)
                                 Text(
                                   overdue ? 'overdue'.trParams({'date': due}) : 'due'.trParams({'date': due}),
-                                  style: TextStyle(
-                                    fontSize: 13,
-                                    color: overdue ? AppColors.blocked : AppColors.muted,
-                                    fontWeight: overdue ? FontWeight.w600 : FontWeight.normal,
+                                  style: AppTheme.mono(
+                                    12,
+                                    color: overdue ? AppColors.blockedInk : AppColors.muted,
+                                    weight: overdue ? FontWeight.w600 : FontWeight.w400,
                                   ),
                                 ),
                             ],
