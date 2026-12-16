@@ -53,8 +53,8 @@ export default function AcceptInvitePage() {
 
   return (
     <div>
-      <h2 className="text-3xl font-extrabold">Join your team</h2>
-      <p className="mt-2 text-muted-foreground">
+      <h2 className="text-[2rem] font-extrabold leading-tight">Join your team</h2>
+      <p className="mt-2 text-[0.9375rem] text-muted-foreground">
         {lookup.data.invitedByName} invited{" "}
         <span className="font-semibold text-foreground">{lookup.data.email}</span>. Create your
         account to see today's tasks.
@@ -67,7 +67,7 @@ export default function AcceptInvitePage() {
             onClick={() => withGoogle.mutate()}
             disabled={withGoogle.isPending}
           />
-          <div className="flex items-center gap-3 text-xs text-muted-foreground">
+          <div className="eyebrow flex items-center gap-3 text-muted-foreground">
             <span className="h-px flex-1 bg-border" />
             or set a password
             <span className="h-px flex-1 bg-border" />

@@ -20,15 +20,15 @@ export default function LoginPage() {
 
   return (
     <div>
-      <h2 className="text-3xl font-extrabold">Sign in</h2>
-      <p className="mt-2 text-muted-foreground">
+      <h2 className="text-[2rem] font-extrabold leading-tight">Sign in</h2>
+      <p className="mt-2 text-[0.9375rem] text-muted-foreground">
         StandUp is invite-only. Use the email address your invite was sent to.
       </p>
 
       {config?.google ? (
         <div className="mt-8 space-y-6">
           <GoogleButton onClick={() => withGoogle.mutate()} disabled={withGoogle.isPending} />
-          <div className="flex items-center gap-3 text-xs text-muted-foreground">
+          <div className="eyebrow flex items-center gap-3 text-muted-foreground">
             <span className="h-px flex-1 bg-border" />
             or with email
             <span className="h-px flex-1 bg-border" />
@@ -73,10 +73,10 @@ export default function LoginPage() {
         </Button>
       </form>
 
-      <p className="mt-8 rounded-lg bg-muted px-4 py-3 text-xs text-muted-foreground">
-        Local demo: <span className="font-semibold text-foreground">admin@standup.dev</span> or{" "}
-        <span className="font-semibold text-foreground">sm@standup.dev</span>, password{" "}
-        <span className="font-semibold text-foreground">Password123!</span>
+      <p className="mt-8 rounded-lg border border-dashed border-input px-4 py-3 text-xs leading-relaxed text-muted-foreground">
+        Local demo: <span className="font-mono font-medium text-foreground">admin@standup.dev</span> or{" "}
+        <span className="font-mono font-medium text-foreground">sm@standup.dev</span>, password{" "}
+        <span className="font-mono font-medium text-foreground">Password123!</span>
       </p>
     </div>
   );

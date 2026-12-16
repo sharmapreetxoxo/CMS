@@ -41,12 +41,12 @@ export function MainLayout() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="min-h-svh lg:grid lg:grid-cols-[260px_minmax(0,1fr)]">
+    <div className="min-h-svh lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
       {/* mobile top bar */}
-      <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b bg-sidebar px-4 lg:hidden">
+      <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-sidebar-active bg-sidebar px-4 lg:hidden">
         <BrandMark />
         <button
-          className="rounded-md p-2 text-sidebar-foreground hover:bg-sidebar-active"
+          className="rounded-md p-2.5 text-sidebar-foreground transition-colors hover:bg-sidebar-active"
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? "Close menu" : "Open menu"}
         >
@@ -56,11 +56,11 @@ export function MainLayout() {
 
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-40 flex w-[260px] flex-col bg-sidebar text-sidebar-foreground transition-transform lg:sticky lg:top-0 lg:h-svh lg:translate-x-0",
+          "fixed inset-y-0 left-0 z-40 flex w-[248px] flex-col border-r border-sidebar-active bg-sidebar text-sidebar-foreground transition-transform lg:sticky lg:top-0 lg:h-svh lg:translate-x-0",
           open ? "translate-x-0" : "-translate-x-full",
         )}
       >
-        <div className="px-5 pb-4 pt-6">
+        <div className="px-5 pb-5 pt-6">
           <BrandMark />
         </div>
         <TeamSwitcher />
@@ -68,10 +68,10 @@ export function MainLayout() {
         <UserMenu />
       </aside>
       {open ? (
-        <div className="fixed inset-0 z-30 bg-black/30 lg:hidden" onClick={() => setOpen(false)} />
+        <div className="fixed inset-0 z-30 bg-foreground/40 lg:hidden" onClick={() => setOpen(false)} />
       ) : null}
 
-      <main className="min-w-0 px-4 py-6 sm:px-8 lg:px-10 lg:py-8">
+      <main className="min-w-0 px-4 py-6 sm:px-8 lg:px-12 lg:py-10">
         <Outlet />
       </main>
     </div>
@@ -83,15 +83,15 @@ function TeamSwitcher() {
   return (
     <div className="px-3 pb-3">
       <DropdownMenu>
-        <DropdownMenuTrigger className="flex w-full items-center gap-3 rounded-lg bg-sidebar-active/60 px-3 py-2.5 text-left hover:bg-sidebar-active">
-          <span className="flex size-8 items-center justify-center rounded-md bg-sunrise font-display font-extrabold text-sunrise-foreground">
+        <DropdownMenuTrigger className="flex w-full items-center gap-3 rounded-lg border border-sidebar-active bg-sidebar-active/50 px-2.5 py-2 text-left transition-colors hover:bg-sidebar-active">
+          <span className="flex size-8 items-center justify-center rounded-md bg-sunrise font-display text-[0.9375rem] font-extrabold text-sunrise-foreground">
             {team?.name[0] ?? "–"}
           </span>
           <span className="min-w-0 flex-1">
             <span className="block truncate text-sm font-semibold text-white">
               {team?.name ?? "No team yet"}
             </span>
-            <span className="block truncate text-xs text-sidebar-muted">
+            <span className="block truncate font-mono text-[0.6875rem] text-sidebar-muted">
               {team ? `${team.memberCount} people · ${team.openTaskCount} open tasks` : "Ask an admin"}
             </span>
           </span>
@@ -101,7 +101,7 @@ function TeamSwitcher() {
           <DropdownMenuLabel>Switch team</DropdownMenuLabel>
           {teams.map((t) => (
             <DropdownMenuItem key={t.id} onSelect={() => select(t.id)}>
-              <span className="flex size-6 items-center justify-center rounded bg-accent text-xs font-bold text-accent-foreground">
+              <span className="flex size-6 items-center justify-center rounded-sm bg-accent text-xs font-bold text-accent-foreground">
                 {t.name[0]}
               </span>
               <span className="flex-1 truncate">{t.name}</span>
@@ -120,7 +120,7 @@ function TeamSwitcher() {
 function SidebarNav({ onNavigate }: { onNavigate: () => void }) {
   const { isAdmin } = useSession();
   return (
-    <nav className="flex-1 space-y-0.5 px-3 py-2">
+    <nav className="flex-1 space-y-0.5 px-3 py-3">
       {NAV.filter((n) => !n.adminOnly || isAdmin).map((item) => (
         <NavLink
           key={item.to}
@@ -129,10 +129,10 @@ function SidebarNav({ onNavigate }: { onNavigate: () => void }) {
           onClick={onNavigate}
           className={({ isActive }) =>
             cn(
-              "group relative flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
+              "group relative flex h-9 items-center gap-3 rounded-md px-3 text-sm font-medium transition-colors duration-150",
               isActive
                 ? "bg-sidebar-active text-white"
-                : "text-sidebar-foreground/80 hover:bg-sidebar-active/50 hover:text-white",
+                : "text-sidebar-foreground/75 hover:bg-sidebar-active/60 hover:text-white",
             )
           }
         >
@@ -140,11 +140,11 @@ function SidebarNav({ onNavigate }: { onNavigate: () => void }) {
             <>
               <span
                 className={cn(
-                  "absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r bg-sunrise transition-opacity",
+                  "absolute -left-3 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-sm bg-sunrise transition-opacity",
                   isActive ? "opacity-100" : "opacity-0",
                 )}
               />
-              <item.icon className="size-[18px]" />
+              <item.icon className="size-[18px]" strokeWidth={1.75} />
               {item.label}
             </>
           )}
@@ -162,7 +162,7 @@ function UserMenu() {
   return (
     <div className="border-t border-sidebar-active p-3">
       <DropdownMenu>
-        <DropdownMenuTrigger className="flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left hover:bg-sidebar-active/60">
+        <DropdownMenuTrigger className="flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left transition-colors hover:bg-sidebar-active/60">
           <UserAvatar name={user.name} id={user.id} />
           <span className="min-w-0 flex-1">
             <span className="block truncate text-sm font-semibold text-white">{user.name}</span>
