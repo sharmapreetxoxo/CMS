@@ -6,3 +6,6 @@ const schema = z.object({
 });
 
 export const env = schema.parse(import.meta.env);
+
+/** True when the CMS talks to a gateway on this machine (docker compose / npm run dev). */
+export const isLocalApi = new URL(env.VITE_API_URL).hostname === "localhost";

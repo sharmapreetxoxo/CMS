@@ -4,6 +4,7 @@ import { ErrorState } from "@/components/shared/feedback/states";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
+import { isLocalApi } from "@/config/env";
 import { useSession } from "@/features/auth";
 import { useEmailLog } from "@/features/reports";
 import { timeAgo } from "@/lib/formatters/date";
@@ -50,11 +51,18 @@ export default function SettingsPage() {
             <div>
               <h2 className="text-xl font-bold leading-tight">Sent emails</h2>
               <p className="text-sm text-muted-foreground">
-                Each email is sent once, even if a job is retried. Locally they land in{" "}
-                <a className="inline-flex items-center gap-1 font-medium text-primary hover:underline" href="http://localhost:8025" target="_blank" rel="noreferrer">
-                  Mailpit <ExternalLink className="size-3" />
-                </a>
-                .
+                Each email is sent once, even if a job is retried.{" "}
+                {isLocalApi ? (
+                  <>
+                    Locally they land in{" "}
+                    <a className="inline-flex items-center gap-1 font-medium text-primary hover:underline" href="http://localhost:8025" target="_blank" rel="noreferrer">
+                      Mailpit <ExternalLink className="size-3" />
+                    </a>
+                    .
+                  </>
+                ) : (
+                  "On this server the Mailpit inbox is private and only reachable by the admin over SSH."
+                )}
               </p>
             </div>
             <Button variant="outline" onClick={() => runDigest.mutate()} disabled={runDigest.isPending}>

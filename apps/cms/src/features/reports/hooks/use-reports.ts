@@ -1,6 +1,7 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
+import { isLocalApi } from "@/config/env";
 import { notificationRepository } from "@/data/repositories/notification/notification.repository";
 import { reportRepository } from "@/data/repositories/report/report.repository";
 import { useCurrentTeam } from "@/features/teams";
@@ -47,7 +48,7 @@ export function useEmailLog(enabled: boolean) {
   const runDigest = useMutation({
     mutationFn: notificationRepository.runDigest,
     onSuccess: () => {
-      toast.success("Digest queued. Check Mailpit in a few seconds.");
+      toast.success(isLocalApi ? "Digest queued. Check Mailpit in a few seconds." : "Digest queued.");
       setTimeout(() => void emails.refetch(), 3000);
     },
     onError: (e) => toast.error(errorMessage(e)),
